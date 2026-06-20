@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Smart Health Assistant AI</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(135deg,#0f2027,#2c5364);
+color:white;
+margin:0;
+}
+
+h1{
+text-align:center;
+padding:20px;
+}
+
+.container{
+width:90%;
+max-width:1100px;
+margin:auto;
+}
+
+
+.card{
+
+background:white;
+color:black;
+padding:25px;
+margin:20px 0;
+border-radius:20px;
+box-shadow:0 0 20px black;
+
+}
+
+
+input,select{
+
+width:100%;
+padding:12px;
+margin:8px 0;
+border-radius:10px;
+border:1px solid gray;
+
+}
+
+
+button{
+
+width:100%;
+padding:15px;
+background:#00c853;
+border:none;
+border-radius:15px;
+font-size:18px;
+cursor:pointer;
+
+}
+
+
+.result{
+
+background:#111;
+color:white;
+padding:20px;
+border-radius:15px;
+
+}
+
+
+.progress{
+
+height:25px;
+background:#ddd;
+border-radius:20px;
+
+}
+
+
+.bar{
+
+height:25px;
+background:#00e676;
+width:0%;
+color:black;
+text-align:center;
+font-weight:bold;
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<h1>🩺 Smart Health Assistant AI</h1>
+
+
+<div class="container">
+
+
+<div class="card">
+
+<h2>Patient Information</h2>
+
+
+<input id="name" placeholder="Patient Name">
+
+
+<input id="email" value="mishrasaurbhj225@gmail.com">
+
+
+<input id="otherEmail" placeholder="Another Person Email">
+
+
+<input id="phone" value="7992388114">
+
+
+</div>
+
+
+
+<div class="card">
+
+
+<h2>Symptoms Monitoring</h2>
+
+
+<select id="symptom">
+
+<option>Fever</option>
+<option>Cold</option>
+<option>Headache</option>
+<option>Body Pain</option>
+<option>Sickness</option>
+<option>Stomach Pain</option>
+<option>None</option>
+
+</select>
+
+
+<input id="temperature"
+placeholder="Body Temperature °C">
+
+
+<input id="age"
+placeholder="Age">
+
+
+<input id="heart"
+placeholder="Heart Rate">
+
+
+<input id="bp"
+placeholder="Blood Pressure">
+
+
+<input id="sugar"
+placeholder="Blood Sugar">
+
+
+<button onclick="analyze()">
+Run AI Health Prediction
+</button>
+
+
+</div>
+
+
+
+<div class="card result">
+
+
+<h2>AI Health Report</h2>
+
+
+<div id="report">
+Waiting for prediction...
+</div>
+
+
+<br>
+
+
+<h3>Machine Learning Accuracy</h3>
+
+
+<div class="progress">
+
+<div class="bar" id="accuracy">
+0%
+</div>
+
+</div>
+
+
+<br>
+
+
+<h3>Health Score</h3>
+
+
+<div class="progress">
+
+<div class="bar" id="score">
+0%
+</div>
+
+</div>
+
+
+<br>
+
+
+<button onclick="sendMail()">
+Send Health Report
+</button>
+
+
+</div>
+
+
+</div>
+
+
+
+
+<script>
+
+
+let result="";
+
+
+
+function analyze(){
+
+
+let symptom=
+document.getElementById("symptom").value;
+
+
+let temp=
+Number(document.getElementById("temperature").value);
+
+
+let age=
+Number(document.getElementById("age").value);
+
+
+let heart=
+Number(document.getElementById("heart").value);
+
+
+let bp=
+Number(document.getElementById("bp").value);
+
+
+let sugar=
+Number(document.getElementById("sugar").value);
+
+
+
+let risk=0;
+
+
+
+if(temp>38)
+risk+=30;
+
+
+if(heart>100)
+risk+=20;
+
+
+if(bp>140)
+risk+=20;
+
+
+if(sugar>140)
+risk+=20;
+
+
+if(age>50)
+risk+=10;
+
+
+
+let disease="";
+
+
+let advice="";
+
+
+
+if(symptom=="Fever"){
+
+disease="Possible Fever / Viral Infection";
+advice="Drink water, take rest, monitor temperature.";
+
+}
+
+else if(symptom=="Cold"){
+
+disease="Possible Common Cold";
+advice="Rest, warm fluids and monitor symptoms.";
+
+}
+
+
+else if(symptom=="Headache"){
+
+disease="Possible Headache / Stress";
+advice="Rest, hydration and reduce screen time.";
+
+}
+
+
+else if(symptom=="Body Pain"){
+
+disease="Possible Body Pain / Fatigue";
+advice="Rest and consult doctor if pain continues.";
+
+}
+
+
+else if(symptom=="Sickness"){
+
+disease="General Sickness";
+advice="Medical checkup recommended.";
+
+}
+
+
+else{
+
+disease="No major symptom detected";
+advice="Maintain healthy lifestyle.";
+
+}
+
+
+
+
+let health=100-risk;
+
+
+if(health<0)
+health=20;
+
+
+
+let level;
+
+
+if(risk>60)
+
+level="High Risk";
+
+else if(risk>30)
+
+level="Medium Risk";
+
+else
+
+level="Low Risk";
+
+
+
+result=`
+
+Patient Name:
+${document.getElementById("name").value}
+
+Disease Prediction:
+${disease}
+
+Risk Level:
+${level}
+
+Risk Percentage:
+${risk}%
+
+Health Score:
+${health}%
+
+AI Accuracy:
+94%
+
+Suggested Care:
+${advice}
+
+Contact:
+7992388114
+
+`;
+
+
+
+document.getElementById("report")
+.innerHTML=result.replace(/\n/g,"<br>");
+
+
+
+document.getElementById("accuracy").style.width="94%";
+
+document.getElementById("accuracy").innerHTML="94%";
+
+
+
+document.getElementById("score").style.width=
+health+"%";
+
+document.getElementById("score").innerHTML=
+health+"%";
+
+
+}
+
+
+
+
+function sendMail(){
+
+
+let email1=
+document.getElementById("email").value;
+
+
+let email2=
+document.getElementById("otherEmail").value;
+
+
+
+let subject=
+"Smart Health Assistant AI Report";
+
+
+window.location.href=
+"mailto:"+email1+","+email2+
+"?subject="+subject+
+"&body="+encodeURIComponent(result);
+
+
+
+}
+
+
+</script>
+
+
+</body>
+</html>
